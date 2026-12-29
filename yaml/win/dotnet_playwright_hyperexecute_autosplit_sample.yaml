@@ -28,12 +28,10 @@ env:
 pre:
  # https://docs.microsoft.com/en-us/dotnet/core/tools/dotnet-list-package
  - npm install playwright@1.49.0 --save-exact
- - dotnet list PlaywrightDotnetTests.csproj package > packages.txt
  - nuget locals all -clear
  - dotnet build -c Release
 
 # Dependency caching for Windows
-cacheKey: '{{ checksum "packages.txt" }}'
 
 
 runtime:
