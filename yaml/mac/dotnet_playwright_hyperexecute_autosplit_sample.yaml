@@ -21,11 +21,9 @@ env:
 
 pre:
  - npm install playwright@1.49.0 --save-exact
- - bash -c 'dotnet list PlaywrightDotnetTests.csproj package > packages.txt'
  - dotnet nuget locals all --clear
  - dotnet build -c Release
 
-cacheKey: '{{ checksum "packages.txt" }}'
 
 
 runtime:
