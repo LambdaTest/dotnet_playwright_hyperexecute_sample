@@ -30,10 +30,6 @@ testDiscovery:
   command: grep -oE '(SingleTest|IPhoneTest|IPadTest)' LambdaTestTests.cs | sort -u
   
 
-post:
-  - cat yaml/linux/dotnet_playwright_hyperexecute_autosplit_sample.yaml
-
-
 testRunnerCommand: dotnet test -c Release --no-build --filter "Name~$test"
 
 jobLabel: [playwright-Dotnet, linux, autosplit]
