@@ -16,11 +16,9 @@ maxRetries: 1
 
 pre:
  - npm install playwright@1.49.0 --save-exact
- - dotnet list PlaywrightDotnetTests.csproj package > packages.txt
  - nuget locals all -clear
  - dotnet build -c Release
 
-cacheKey: '{{ checksum "packages.txt" }}'
 
 runtime:
   language: dotnet
