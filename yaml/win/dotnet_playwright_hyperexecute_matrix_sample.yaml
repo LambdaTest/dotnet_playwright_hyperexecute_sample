@@ -29,9 +29,6 @@ pre:
  - nuget locals all -clear
  - dotnet build -c Release
 
-# Dependency caching for Windows
-
-
 runtime:
   language: dotnet
   version: "8.0"
