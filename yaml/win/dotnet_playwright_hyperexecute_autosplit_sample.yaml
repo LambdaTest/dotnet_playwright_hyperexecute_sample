@@ -38,7 +38,7 @@ runtime:
 testDiscovery:
   type: raw
   mode: remote
-  command: grep -oE '(SingleTest|IPhoneTest|IPadTest)' LambdaTestTests.cs | sort -u
+  command: grep -owE 'Task [A-Za-z]+Test' LambdaTestTests.cs | awk '{print $2}'
   
 
 testRunnerCommand: dotnet test -c Release --no-build --filter "Name~$test"
