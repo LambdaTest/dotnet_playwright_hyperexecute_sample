@@ -28,13 +28,8 @@ env:
 pre:
  # https://docs.microsoft.com/en-us/dotnet/core/tools/dotnet-list-package
  - npm install playwright@1.49.0 --save-exact
- - dotnet list PlaywrightDotnetTests.csproj package > packages.txt
  - nuget locals all -clear
  - dotnet build -c Release
-
-# Dependency caching for Windows
-cacheKey: '{{ checksum "packages.txt" }}'
-
 
 runtime:
   language: dotnet
@@ -43,12 +38,8 @@ runtime:
 testDiscovery:
   type: raw
   mode: remote
-  command: grep -oE '(SingleTest|IPhoneTest|IPadTest)' LambdaTestTests.cs | sort -u
+  command: grep -owE 'Task [A-Za-z]+Test' LambdaTestTests.cs | awk '{print $2}'
   
-
-post:
-  - cat yaml/win/dotnet_playwright_hyperexecute_autosplit_sample.yaml
-
 
 testRunnerCommand: dotnet test -c Release --no-build --filter "Name~$test"
 

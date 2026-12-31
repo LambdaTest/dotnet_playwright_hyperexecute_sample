@@ -16,11 +16,9 @@ maxRetries: 1
 
 pre:
  - npm install playwright@1.49.0 --save-exact
- - dotnet list PlaywrightDotnetTests.csproj package > packages.txt
  - nuget locals all -clear
  - dotnet build -c Release
 
-cacheKey: '{{ checksum "packages.txt" }}'
 
 runtime:
   language: dotnet
@@ -31,10 +29,6 @@ testDiscovery:
   mode: remote
   command: grep -oE '(SingleTest|IPhoneTest|IPadTest)' LambdaTestTests.cs | sort -u
   
-
-post:
-  - cat yaml/linux/dotnet_playwright_hyperexecute_autosplit_sample.yaml
-
 
 testRunnerCommand: dotnet test -c Release --no-build --filter "Name~$test"
 
